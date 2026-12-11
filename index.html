@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peau Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Commissioner:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: παιχνιδιάρικη και ζεστή, σαν φίλη που σου εξηγεί με κόμικ, όπως το Mode & Peau.
+   IDEA: σελίδα κόμικ: κάθε καρτέλα ένα καρέ, κάθε συμβουλή ένα συννεφάκι.
+   PICTURE: το μπουκαλάκι-ήρωας με πρόσωπο και η «έκρηξη» POW με τον βαθμό.
+   COLOUR+TYPE: λευκό χαρτί με κουκκίδες halftone, μαύρο μελάνι, κόκκινο Mode & Peau, κίτρινο αστεριού· Comfortaa + Commissioner.
+   LAYOUT: μία καρτέλα τη φορά, μπάρα 5 καρτελών + «Ράφι» με τα υπόλοιπα. */
+:root{color-scheme:light dark;--bg:light-dark(#fff6ec,#121012);--card:light-dark(#ffffff,#1e1a1e);--ink:light-dark(#141114,#fff4e6);--mute:light-dark(#5d5560,#c9bfc3);--line:light-dark(#14111422,#fff4e622);--acc:light-dark(#e0263f,#ff5b6e);--yel:#ffd23f;--ok:light-dark(#178a4a,#5fd38e);--warn:light-dark(#c96a00,#ffb14d);--bad:light-dark(#e0263f,#ff6b7d);--chip:light-dark(#ffe7ea,#3a2228);--dot:light-dark(#e0263f22,#ffffff16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(var(--dot) 1.4px,transparent 1.6px) 0 0/16px 16px,var(--bg);color:var(--ink);font:17px/1.5 Commissioner,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Comfortaa,Commissioner,sans-serif;font-weight:700;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(24px,3.2vw,32px);text-shadow:2px 2px 0 var(--chip)}h3{font-size:20px}
+.lab{position:relative;background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:clamp(18px,2.6vw,26px);box-shadow:6px 6px 0 var(--ink)}
+.mute{color:var(--mute);font-size:15px}.sc{font-weight:700;color:var(--acc)}
+button,.chip{font:700 16px Commissioner,sans-serif;border-radius:12px;cursor:pointer;min-height:44px;transition:transform .08s,box-shadow .08s}
+button{border:3px solid var(--ink);background:var(--acc);color:#fff;padding:0 20px;box-shadow:4px 4px 0 var(--ink)}button.ghost{background:var(--card);color:var(--ink)}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible,.chip:focus-within,textarea:focus,input:focus,select:focus,a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+textarea,input[type=text],input[type=date],input[type=search],input[type=number],input[type=url],select{width:100%;font:16px Commissioner,sans-serif;color:var(--ink);background:var(--card);border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,40px) max(4vw,14px) 120px}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center}
+.mast h1{font-size:clamp(44px,7vw,70px);margin:0;color:var(--card);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--acc)}
+.mast .tag{display:inline-block;background:var(--yel);color:#141114;border:2.5px solid var(--ink);border-radius:10px;padding:2px 10px;font:700 14px Comfortaa,sans-serif;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
+.mast p{margin:10px 0 0}.mast svg{width:150px;height:170px}
+@media(max-width:520px){.mast{grid-template-columns:minmax(0,1fr) 100px}.mast svg{width:100px;height:114px}}
+.tabs{display:flex;gap:6px;margin:20px 0 22px}
+.tabs a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;color:var(--ink);text-decoration:none;font:700 14px Commissioner,sans-serif;border:2.5px solid var(--ink);border-radius:12px;background:var(--card);box-shadow:3px 3px 0 var(--ink)}
+.tabs a[aria-current=page]{background:var(--yel);color:#141114}
+.tabs svg{width:24px;height:24px;flex:none}
+@media(max-width:760px){.tabs{position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));margin:0;z-index:20;background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:5px;box-shadow:5px 5px 0 var(--ink);gap:3px}.tabs a{font-size:12px;border:0;box-shadow:none;border-radius:12px}.tabs a[aria-current=page]{border:2.5px solid var(--ink)}}
+.view{display:none;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}.view.on{display:block}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:860px){.grid,.two{grid-template-columns:minmax(0,1fr)}}
+.stack>*+*{margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
+.chip{display:inline-flex;align-items:center;padding:0 14px;border:2.5px solid var(--ink);background:var(--card);border-radius:999px;position:relative;font-weight:600}
+.chip input{position:absolute;opacity:0;pointer-events:none}.chip:has(input:checked){background:var(--yel);color:#141114;box-shadow:2px 2px 0 var(--ink)}
+.lbl{font:700 15px Comfortaa,sans-serif;margin:8px 0 4px;display:block}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.link{background:none;border:0;box-shadow:none;color:var(--acc);padding:0;min-height:auto;text-decoration:underline wavy;text-underline-offset:4px}
+.grp{margin-top:14px}.grp h3{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:18px}.dot{width:14px;height:14px;border:2.5px solid var(--ink);border-radius:50%;flex:none}
+.grp ul,.list{margin:0;padding:0;list-style:none}.grp li,.list li{padding:8px 0;border-top:2px dashed var(--line);font-size:16px}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px}.list li>span{overflow-wrap:anywhere}
+.list button{min-height:38px;padding:0 12px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.ing{background:none;border:0;box-shadow:none;color:var(--ink);padding:0;min-height:auto;font:700 16px Commissioner,sans-serif;text-align:start;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:3px}
+.pill{display:inline-block;font-weight:700;font-size:14px;padding:1px 10px;border:2px solid var(--ink);border-radius:20px;white-space:nowrap;background:var(--card)}
+.alert{position:relative;padding:12px 14px;border:2.5px solid var(--ink);border-radius:16px;background:light-dark(#fff3c4,#3a3220);margin:12px 0 4px 10px;font-size:16px}
+.alert::before{content:"";position:absolute;left:-12px;top:14px;border:10px solid transparent;border-right:12px solid var(--ink);border-left:0}
+.alert::after{content:"";position:absolute;left:-8px;top:16px;border:8px solid transparent;border-right:9px solid light-dark(#fff3c4,#3a3220);border-left:0}
+.empty{border:3px dashed var(--ink);border-radius:16px;padding:22px;text-align:center;color:var(--mute);font-weight:600}
+.orn{display:block;margin:4px auto 12px;width:140px;height:16px;color:var(--acc)}
+</style>
+<div class="app">
+  <header class="mast">
+    <div>
+      <h1>Peau Check</h1>
+    </div>
+    <svg viewBox="0 0 150 170" aria-hidden="true">
+      <g stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M18 30l6 6M24 22l-1 9M130 40l-6 6M136 52l-9 1" fill="none" stroke="var(--acc)"/>
+        <path d="M128 12l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--yel)" stroke-width="3"/>
+        <rect x="56" y="8" width="38" height="22" rx="6" fill="#c98a4b"/>
+        <path d="M60 30h30v12c0 4 30 14 30 44v56c0 12-8 20-20 20H50c-12 0-20-8-20-20V86c0-30 30-40 30-44z" fill="var(--card)"/>
+        <path d="M34 112h82v30c0 11-7 16-17 16H51c-10 0-17-5-17-16z" fill="var(--acc)" stroke-width="0"/>
+        <path d="M30 112h90" fill="none"/>
+        <path d="M46 70c-4 6-6 12-6 20" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>
+        <circle cx="62" cy="88" r="6" fill="var(--ink)" stroke-width="0"/><circle cx="90" cy="88" r="6" fill="var(--ink)" stroke-width="0"/>
+        <circle cx="64" cy="86" r="2" fill="#fff" stroke-width="0"/><circle cx="92" cy="86" r="2" fill="#fff" stroke-width="0"/>
+        <path d="M66 100q10 9 20 0" fill="none" stroke-width="3.5"/>
+        <ellipse cx="52" cy="99" rx="6" ry="3.5" fill="#ff9aa8" stroke-width="0"/><ellipse cx="100" cy="99" rx="6" ry="3.5" fill="#ff9aa8" stroke-width="0"/>
+        <text x="75" y="141" text-anchor="middle" font-family="Comfortaa,sans-serif" font-weight="700" font-size="15" fill="#fff" stroke-width="0">PEAU</text>
+      </g>
+    </svg>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Καρτέλες"></nav>
+
+  <section class="view" id="v-check">
+    <div class="grid">
+      <div class="lab">
+        <h2>Έλεγχος προϊόντος</h2>
+        <span class="lbl">Τύπος δέρματος</span><div class="chips" id="skin"></div>
+        <button class="link" id="quizbtn">Δεν ξέρω τον τύπο μου: κάνε το κουίζ</button>
+        <span class="lbl" style="margin-top:12px">Τι σε απασχολεί</span><div class="chips" id="conc"></div>
+        <div class="chips"><label class="chip"><input type="checkbox" id="preg">Είμαι έγκυος ή θηλάζω</label></div>
+        <div class="two" style="gap:12px">
+          <div><label class="lbl" for="pname">Όνομα προϊόντος</label><input type="text" id="pname" placeholder="π.χ. Ορός νιασιναμίδης"></div>
+          <div><label class="lbl" for="ptype">Τι είναι</label><select id="ptype"></select></div>
+        </div>
+        <label class="lbl" for="inci" style="margin-top:12px">Συστατικά (INCI)</label>
+        <textarea id="inci" rows="5" placeholder="Aqua, Glycerin, Niacinamide, ..."></textarea>
+        <p class="mute" style="margin:6px 0 0;font-style:italic">Στο iPhone: φωτογράφισε την ετικέτα, πάτα παρατεταμένα πάνω στο κείμενο, «Αντιγραφή» και επικόλληση εδώ.</p>
+        <div class="row"><button id="go">Έλεγχος</button><button class="ghost" id="demo">Παράδειγμα</button></div>
+      </div>
+      <div class="lab" id="out" aria-live="polite"><div class="empty">Η ετικέτα του προϊόντος σου θα γραφτεί εδώ.<br>Πάτα πάνω σε κάθε συστατικό για να δεις τι κάνει.</div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-routine">
+    <style>.steps{counter-reset:s;list-style:none;margin:8px 0 0;padding:0}.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px dotted var(--ink)}
+    .steps li::before{content:counter(s);flex:none;width:32px;height:32px;border:2.5px solid var(--ink);border-radius:50%;background:var(--yel);color:#141114;display:grid;place-items:center;font:700 15px Comfortaa,sans-serif}
+    .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px}.wk div{aspect-ratio:1;border:2px solid var(--ink);border-radius:8px;display:grid;place-items:center;font-size:14px;color:var(--mute)}.wk .on{background:var(--acc);color:#fff;border-color:var(--acc)}.wk .td{outline:2px solid var(--ink)}</style>
+    <div class="stack">
+      <div class="lab"><h2>Η ρουτίνα μου</h2><p class="mute">Έλεγξε προϊόντα και πάτα «Πρόσθεσε στη ρουτίνα». Εδώ βλέπεις τη σειρά, τι πάει πρωί ή βράδυ και τι δεν μπαίνει μαζί.</p><ul class="list" id="routine"></ul><div id="clash"></div></div>
+      <div class="two">
+        <div class="lab"><h3>Πρωί</h3><ol class="steps" id="am"></ol><p class="mute" style="font-style:italic;margin-top:10px">Πόσο αντηλιακό: ¼ κουταλάκι για πρόσωπο και λαιμό, ή δύο γραμμές σε όλο το μήκος δύο δαχτύλων. Ξανά κάθε 2 ώρες όταν είσαι στον ήλιο.</p></div>
+        <div class="lab"><h3>Βράδυ</h3><ol class="steps" id="pm"></ol></div>
+      </div>
+      <div class="lab"><h2>Ξεκινάω ρετινόλη</h2><p class="mute">Σταδιακή εισαγωγή 8 εβδομάδων, για να μην ξεφλουδίσεις.</p>
+        <div class="row" style="margin-top:4px"><label class="lbl" for="rstart" style="margin:0">Έναρξη</label><input type="date" id="rstart" style="max-width:220px"></div><div id="rplan"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-diary">
+    <style>.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}.days button{aspect-ratio:1;min-height:0;padding:0;font-size:14px;background:var(--card);color:var(--ink);border:2.5px solid var(--ink);border-radius:50%;box-shadow:none}
+    .days .r1{background:#9e2b22;color:#fff}.days .r2{background:#c9774a;color:#fff}.days .r3{background:#c8b27a}.days .r4{background:#7fa483}.days .r5{background:#2f5f3f;color:#fff}.days .td{outline:2px solid var(--ink)}
+    .rate{display:flex;gap:6px;flex-wrap:wrap}.rate .chip{flex:1 1 auto;justify-content:center;padding:0 8px;font-size:16px}</style>
+    <div class="grid">
+      <div class="lab">
+        <h2>Ημερολόγιο δέρματος</h2>
+        <label class="lbl" for="dd">Ημέρα</label><input type="date" id="dd">
+        <span class="lbl" style="margin-top:10px">Πώς είναι σήμερα το δέρμα σου;</span>
+        <div class="rate" id="drate"></div>
+        <span class="lbl" style="margin-top:10px">Τι πρόσεξες</span><div class="chips" id="dtags"></div>
+        <span class="lbl">Τι έβαλες</span><div class="chips" id="dprod"></div>
+        <label class="lbl" for="dnote">Σημείωση</label><input type="text" id="dnote" placeholder="π.χ. λίγος ύπνος, περίοδος, άγχος εξεταστικής">
+        <label class="lbl" for="dph" style="margin-top:10px">Φωτογραφία (προαιρετικά)</label><input type="file" id="dph" accept="image/*" style="font:16px Commissioner,sans-serif">
+        <div class="row"><button id="dsave">Αποθήκευση</button></div>
+      </div>
+      <div class="lab"><h3>Οι τελευταίες 28 μέρες</h3><div class="days" id="dcal"></div><div id="dins"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-cabinet">
+    <style>.bar{height:12px;border:2.5px solid var(--ink);border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%}.cab li{display:block}.cab .t{display:flex;justify-content:space-between;gap:10px;align-items:center}</style>
+    <div class="grid">
+      <div class="lab"><h2>Το ντουλάπι μου</h2><p class="mute">Το σύμβολο με το ανοιχτό βαζάκι (π.χ. 12M) δείχνει πόσους μήνες κρατάει ένα προϊόν αφού το ανοίξεις.</p>
+        <label class="lbl" for="cn">Προϊόν</label><input type="text" id="cn" placeholder="π.χ. Αντηλιακό SPF50">
+        <div class="two" style="gap:12px;margin-top:6px"><div><label class="lbl" for="cd">Το άνοιξα στις</label><input type="date" id="cd"></div>
+        <div><label class="lbl" for="cm">Σύμβολο βάζου</label><select id="cm"><option value="3">3M · μάσκαρα</option><option value="6">6M</option><option value="12" selected>12M</option><option value="18">18M</option><option value="24">24M</option><option value="36">36M</option></select></div></div>
+        <div class="row"><button id="cadd">Στο ράφι</button></div></div>
+      <div class="lab"><h3>Πότε λήγουν</h3><ul class="list cab" id="cab"></ul></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-more">
+    <style>.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.shelf a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);text-align:center;padding:16px 10px}.shelf svg{width:46px;height:46px}.shelf b{font:700 20px Comfortaa,sans-serif}.shelf span{font-size:15px;color:var(--mute)}</style>
+    <h2>Το ράφι</h2><svg class="orn" viewBox="0 0 144 16"><path d="M2 8l10-6 10 12 10-12 10 12 10-12 10 12 10-12 10 12 10-12 10 12 10-12 10 12 10-6" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
+  <section class="view" id="v-detective"><div class="grid"><div class="lab"><h2>Ντετέκτιβ αντιδράσεων</h2><p class="mute">Σημείωσε στο ιστορικό ποια προϊόντα σε πείραξαν (σπυριά, κοκκινίλα, φαγούρα) και ποια ήταν εντάξει. Βρίσκω το συστατικό που έχουν κοινό όσα σε πείραξαν.</p><ul class="list" id="detlist"></ul></div><div class="lab" id="detout" aria-live="polite"></div></div></section>
+
+  <section class="view" id="v-dict"><div class="lab"><h2>Λεξικό συστατικών</h2><input type="search" id="dq" placeholder="Ψάξε, π.χ. ρετινόλη, niacinamide, άρωμα" aria-label="Αναζήτηση συστατικού"><div class="chips" id="dfilt" style="margin-top:12px"></div><ul class="list" id="dres"></ul></div></section>
+
+  <section class="view" id="v-wish">
+    <div class="grid">
+      <div class="lab"><h2>Wishlist</h2>
+        <label class="lbl" for="wn">Προϊόν</label><input type="text" id="wn" placeholder="π.χ. Κρέμα με κεραμίδια">
+        <div class="two" style="gap:12px;margin-top:6px"><div><label class="lbl" for="wp">Τιμή (€)</label><input type="number" id="wp" min="0" step="0.01" inputmode="decimal"></div><div><label class="lbl" for="wl">Link</label><input type="url" id="wl" placeholder="https://"></div></div>
+        <div class="row"><button id="wadd">Προσθήκη</button></div></div>
+      <div class="lab"><h3>Θέλω να πάρω</h3><ul class="list" id="wlist"></ul><p id="wtot" style="margin:10px 0 0;font-family:Comfortaa,sans-serif;font-size:22px"></p></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-twins"><div class="lab"><h2>Βρες το «δίδυμο»</h2><p class="mute">Ακριβό προϊόν και φθηνότερη εναλλακτική; Επικόλλησε τα συστατικά και των δύο.</p><div class="two"><div><label class="lbl" for="ca">Προϊόν Α</label><textarea id="ca" rows="4"></textarea></div><div><label class="lbl" for="cb">Προϊόν Β</label><textarea id="cb" rows="4"></textarea></div></div><div class="row"><button id="cmpgo">Σύγκριση</button></div><div id="cmpout"></div></div></section>
+
+  <section class="view" id="v-zodiac">
+    <style>.zg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}.zg .chip{flex-direction:column;justify-content:center;min-height:74px;font-size:15px}.zg .chip b{font:700 26px Comfortaa,sans-serif}</style>
+    <div class="lab"><h2>Ζώδιο και δέρμα</h2><p class="mute" style="font-style:italic">Για διασκέδαση και έμπνευση, από το Mode &amp; Peau. Το δέρμα σου ξέρει καλύτερα!</p><div class="zg" id="zg"></div><div id="zout"></div></div>
+  </section>
+
+  <section class="view" id="v-sos">
+    <style>details{border-top:2px dashed var(--line);padding:10px 0}summary{cursor:pointer;font:700 20px Comfortaa,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:10px}summary::after{content:"+";color:var(--acc)}details[open] summary::after{content:"–"}details ol{margin:8px 0 0;padding-left:22px}</style>
+    <div class="lab"><h2>SOS δέρματος</h2><p class="mute">Γρήγορες λύσεις για τις στιγμές πανικού.</p><div id="sos"></div></div>
+  </section>
+
+  <p class="mute" style="margin-top:22px;font-style:italic;border-top:3px double var(--ink);padding-top:12px">Το Peau Check δίνει γενική πληροφόρηση με βάση τα συστατικά και δεν αντικαθιστά δερματολόγο ή φαρμακοποιό. Σε νέο προϊόν κάνε πρώτα δοκιμή σε μικρό σημείο. Για εγκυμοσύνη και θηλασμό ρώτα τον γιατρό σου. Τα δεδομένα σου μένουν μόνο σε αυτή τη συσκευή.</p>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgba(10,8,10,.55);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:12px}.sheet.on{display:flex}
+.sheet .lab{width:min(560px,100%);max-height:86vh;overflow:auto;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}@media(min-width:700px){.sheet{align-items:center}}
+.q{margin-top:12px}.q p{font-weight:700;margin:0 0 4px}
+.seal{width:160px;height:160px}
+.gauge{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:center}@media(max-width:420px){.gauge{grid-template-columns:minmax(0,1fr);justify-items:start}}
+.verdict{font:700 23px/1.2 Comfortaa,sans-serif;margin:0 0 4px}
+.stamp{animation:pow .5s cubic-bezier(.2,1.8,.4,1)}@keyframes pow{from{transform:scale(.2) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+#storyimg{width:100%;border:3px solid var(--ink);border-radius:12px}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="lab"><h2 id="sht"></h2><div id="shb"></div><div class="row"><button class="ghost" id="shx">Κλείσιμο</button></div></div></div>
+
+<script>
+{
+const SK=[['dry','Ξηρό'],['oily','Λιπαρό'],['combo','Μικτό'],['sens','Ευαίσθητο'],['norm','Κανονικό']];
+const CO=[['acne','Ακμή'],['spots','Πανάδες'],['red','Ερυθρότητα'],['aging','Ρυτίδες'],['dehyd','Αφυδάτωση'],['pores','Πόροι'],['fungal','Μυκητιασική ακμή']];
+const PT=[['cleanser','Καθαριστικό'],['toner','Τόνερ / λοσιόν'],['serum','Ορός / ενεργό'],['eye','Κρέμα ματιών'],['moist','Ενυδατική κρέμα'],['oil','Λάδι προσώπου'],['spf','Αντηλιακό'],['mask','Μάσκα']];
+const ORD=PT.map(p=>p[0]);
+const DB=[
+{k:['niacinamide'],n:'Νιασιναμίδη (Β3)',d:'Βιταμίνη Β3. Μικραίνει την όψη των πόρων, ρυθμίζει το λίπος, ηρεμεί την κοκκινίλα και βοηθά στις πανάδες. Ταιριάζει σχεδόν σε όλους.',g:['oily','combo','acne','norm','sens'],c:['acne','spots','red','pores'],x:'niac'},
+{k:['hyaluronic acid','sodium hyaluronate','hyaluronate'],n:'Υαλουρονικό',d:'Τραβάει και κρατάει νερό στο δέρμα σαν σφουγγάρι. Δίνει ενυδάτωση χωρίς λιπαρότητα.',g:['dry','sens','norm','combo','oily'],c:['dehyd','aging']},
+{k:['glycerin','glycerine'],n:'Γλυκερίνη',d:'Κλασικό, φθηνό και πολύ αποτελεσματικό υγραντικό. Κρατάει το δέρμα μαλακό.',g:['dry','sens','norm','combo'],c:['dehyd']},
+{k:['ceramide'],n:'Κεραμίδια',d:'Τα «τσιμεντάκια» του φραγμού του δέρματος. Επισκευάζουν και κλειδώνουν την υγρασία.',g:['dry','sens','norm'],c:['dehyd','red']},
+{k:['squalane'],n:'Σκουαλάνιο',d:'Ελαφρύ λάδι, ίδιο με ένα λιπίδιο του δέρματός μας. Μαλακώνει χωρίς να βαραίνει.',g:['dry','sens','norm','combo'],c:['dehyd']},
+{k:['panthenol'],n:'Πανθενόλη (Β5)',d:'Καταπραΰνει και βοηθά το δέρμα να επουλωθεί. Ιδανική μετά από ερεθισμό.',g:['dry','sens','norm','combo','oily'],c:['red','dehyd']},
+{k:['allantoin'],n:'Αλλαντοΐνη',d:'Ηρεμεί και μαλακώνει. Συχνή σε προϊόντα για ευαίσθητα δέρματα.',g:['sens','dry','norm'],c:['red']},
+{k:['centella asiatica','madecassoside','asiaticoside'],n:'Centella (cica)',d:'Βότανο που ηρεμεί την κοκκινίλα και βοηθά την επούλωση. Αγαπημένο στα κορεάτικα καλλυντικά.',g:['sens','acne','combo','oily','norm'],c:['red','acne']},
+{k:['urea'],n:'Ουρία',d:'Ενυδατώνει και, σε μεγάλο ποσοστό, μαλακώνει την τραχιά επιδερμίδα.',g:['dry'],c:['dehyd']},
+{k:['salicylic acid','beta hydroxy'],n:'Σαλικυλικό οξύ (BHA)',d:'Οξύ που μπαίνει μέσα στους πόρους και τους καθαρίζει από λίπος. Το No1 για μαύρα στίγματα και σπυράκια.',g:['oily','combo','acne'],b:['dry','sens'],c:['acne','pores'],p:2,x:'bha'},
+{k:['glycolic acid'],n:'Γλυκολικό οξύ (AHA)',d:'Απολεπίζει την επιφάνεια και φέρνει λάμψη. Ισχυρό: θέλει αντηλιακό την επόμενη μέρα.',g:['norm','oily','combo'],b:['sens'],c:['spots','aging','pores'],x:'aha'},
+{k:['lactic acid'],n:'Γαλακτικό οξύ (AHA)',d:'Πιο ήπια απολέπιση από το γλυκολικό, και ταυτόχρονα ενυδατώνει.',g:['dry','norm','combo'],b:['sens'],c:['spots','dehyd'],x:'aha'},
+{k:['mandelic acid'],n:'Μανδελικό οξύ (AHA)',d:'Μεγάλο μόριο, άρα πιο απαλό. Καλό για ακμή και πανάδες σε πιο ευαίσθητα δέρματα.',g:['sens','acne','oily','combo'],c:['acne','spots'],x:'aha'},
+{k:['gluconolactone','lactobionic acid'],n:'PHA (ήπιο οξύ)',d:'Η πιο απαλή μορφή απολέπισης, κατάλληλη και για ευαίσθητα.',g:['sens','dry','norm'],c:['spots','dehyd'],x:'pha'},
+{k:['azelaic acid'],n:'Αζελαϊκό οξύ',d:'Πολυεργαλείο: βοηθά σε ακμή, κοκκινίλα, ροδόχρου και πανάδες. Θεωρείται γενικά ασφαλές και στην εγκυμοσύνη.',g:['sens','acne','oily','combo','norm'],c:['acne','spots','red'],x:'aze'},
+{k:['retinol','retinyl palmitate','retinyl acetate','retinal','hydroxypinacolone retinoate','tretinoin','adapalene'],n:'Ρετινοειδή (βιτ. Α)',d:'Το πιο μελετημένο αντιγηραντικό. Ανανεώνει το δέρμα, βοηθά σε ρυτίδες, ακμή και πανάδες. Θέλει σταδιακή αρχή, μόνο βράδυ, και αντηλιακό. Όχι στην εγκυμοσύνη.',g:['norm','oily','combo','acne'],b:['sens'],c:['aging','acne','spots','pores'],p:1,x:'ret'},
+{k:['bakuchiol'],n:'Bakuchiol',d:'Φυτική εναλλακτική της ρετινόλης, πιο ήπια. Καλή επιλογή για ευαίσθητα δέρματα.',g:['sens','dry','norm','combo','oily'],c:['aging']},
+{k:['ascorbic acid','ascorbyl glucoside','sodium ascorbyl phosphate','magnesium ascorbyl phosphate','ascorbyl tetraisopalmitate','ethyl ascorbic acid','tetrahexyldecyl ascorbate'],n:'Βιταμίνη C',d:'Αντιοξειδωτικό που φέρνει λάμψη, βοηθά στις πανάδες και «ενισχύει» το αντηλιακό. Ιδανικά το πρωί.',g:['norm','oily','combo','dry'],c:['spots','aging'],x:'vitc'},
+{k:['benzoyl peroxide'],n:'Υπεροξείδιο του βενζοϋλίου',d:'Σκοτώνει το βακτήριο της ακμής. Δυνατό, μπορεί να στεγνώσει και να ξεβάψει πετσέτες!',g:['oily','acne'],b:['dry','sens'],c:['acne'],p:2,x:'bp'},
+{k:['tranexamic acid'],n:'Τρανεξαμικό οξύ',d:'Ήπιο συστατικό για πανάδες και μελάσματα.',g:['norm','sens','combo','oily','dry'],c:['spots','red']},
+{k:['alpha-arbutin','alpha arbutin','arbutin'],n:'Αρβουτίνη',d:'Βοηθά να ξεθωριάσουν οι κηλίδες.',g:['norm','combo','oily','dry'],c:['spots']},
+{k:['kojic acid'],n:'Κοζικό οξύ',d:'Για πανάδες. Μπορεί να ερεθίσει ευαίσθητα δέρματα.',g:['norm','oily'],b:['sens'],c:['spots']},
+{k:['hydroquinone'],n:'Υδροκινόνη',d:'Ισχυρό λευκαντικό για πανάδες, κυρίως με συνταγή. Όχι στην εγκυμοσύνη.',b:['sens'],c:['spots'],p:1},
+{k:['glycyrrhiza','licorice'],n:'Γλυκόριζα',d:'Εκχύλισμα που ηρεμεί και βοηθά τις πανάδες.',g:['sens','norm'],c:['spots','red']},
+{k:['zinc pca','zinc gluconate'],n:'Ψευδάργυρος',d:'Ρυθμίζει το λίπος και βοηθά στα σπυράκια.',g:['oily','acne','combo'],c:['acne','pores']},
+{k:['sulfur','sulphur'],n:'Θείο',d:'Παλιό αλλά αποτελεσματικό για ακμή και μυκητιασική ακμή. Μυρίζει λίγο!',g:['oily','acne'],b:['dry'],c:['acne','fungal']},
+{k:['tea tree','melaleuca alternifolia'],n:'Τεϊόδεντρο',d:'Φυσικό αντιβακτηριακό για σπυράκια. Μπορεί να ερεθίσει.',g:['oily','acne'],b:['sens'],c:['acne'],p:2},
+{k:['peptide','palmitoyl','acetyl hexapeptide','matrixyl'],n:'Πεπτίδια',d:'Μικρά «μηνύματα» που λένε στο δέρμα να φτιάξει κολλαγόνο. Ήπια αντιγήρανση.',g:['dry','norm','sens','combo','oily'],c:['aging']},
+{k:['copper tripeptide','copper peptide'],n:'Πεπτίδια χαλκού',d:'Για σύσφιξη και επούλωση. Δεν συνδυάζονται με βιταμίνη C και οξέα.',g:['norm','dry','combo'],c:['aging'],x:'cu'},
+{k:['zinc oxide'],n:'Οξείδιο ψευδαργύρου',d:'Ορυκτό φίλτρο αντηλιακού. Πολύ φιλικό για ευαίσθητα δέρματα και εγκυμοσύνη.',g:['sens','acne','norm','combo','oily','dry'],c:['red'],x:'spf'},
+{k:['titanium dioxide'],n:'Διοξείδιο τιτανίου',d:'Ορυκτό φίλτρο αντηλιακού.',g:['sens','norm','dry','combo'],x:'spf'},
+{k:['octocrylene','avobenzone','butyl methoxydibenzoylmethane','bis-ethylhexyloxyphenol','tinosorb','ethylhexyl triazone','uvinul'],n:'Χημικά φίλτρα αντηλιακού',d:'Απορροφούν την υπεριώδη ακτινοβολία. Το αντηλιακό είναι το πιο σημαντικό βήμα της πρωινής ρουτίνας.',g:['norm','oily','combo','dry'],x:'spf'},
+{k:['oxybenzone','benzophenone-3'],n:'Οξυβενζόνη',d:'Παλαιότερο φίλτρο αντηλιακού. Μπορεί να ερεθίσει· στην εγκυμοσύνη προτιμώνται ορυκτά φίλτρα.',b:['sens'],p:2,x:'spf'},
+{k:['parfum','fragrance'],n:'Άρωμα',d:'Δίνει ωραία μυρωδιά, αλλά είναι από τις πιο συχνές αιτίες ερεθισμού και αλλεργίας.',b:['sens','acne'],w:'Συχνή αιτία ερεθισμού.'},
+{k:['limonene','linalool','citronellol','geraniol','citral','eugenol','coumarin','hexyl cinnamal'],n:'Αλλεργιογόνα αρώματος',d:'Αρωματικά μόρια που η ΕΕ υποχρεώνει να αναγράφονται, γιατί μπορεί να προκαλέσουν αλλεργία.',b:['sens'],w:'Μπορεί να ερεθίσουν.'},
+{k:['alcohol denat','denatured alcohol','sd alcohol'],n:'Αλκοόλη (ξηραντική)',d:'Κάνει την υφή ελαφριά και στεγνώνει γρήγορα, αλλά ξηραίνει και ερεθίζει αν είναι ψηλά στη λίστα.',b:['dry','sens'],w:'Ξηραίνει.'},
+{k:['cetyl alcohol','cetearyl alcohol','stearyl alcohol'],n:'Λιπαρές αλκοόλες',d:'«Καλές» αλκοόλες: μαλακώνουν και δίνουν κρεμώδη υφή. Δεν ξηραίνουν.',g:['dry','norm'],f:1},
+{k:['lavandula','lavender oil','mentha piperita','peppermint','eucalyptus','bergamot','lemon peel','citrus aurantium','rosmarinus'],n:'Αιθέρια έλαια',d:'Δίνουν άρωμα και «φυσική» αίσθηση, αλλά ερεθίζουν συχνά. Στην εγκυμοσύνη ρώτα πρώτα.',b:['sens'],p:2,w:'Μπορεί να ερεθίσουν.'},
+{k:['coconut oil','cocos nucifera'],n:'Λάδι καρύδας',d:'Θρέφει πολύ, αλλά φράζει εύκολα πόρους.',g:['dry'],b:['acne','oily'],f:1,w:'Φράζει πόρους.'},
+{k:['isopropyl myristate','isopropyl palmitate'],n:'Ισοπροπυλικοί εστέρες',d:'Μαλακτικά που κάνουν την κρέμα να απλώνει, αλλά είναι γνωστά για φράξιμο πόρων.',b:['acne','oily'],f:1,w:'Φράζουν πόρους.'},
+{k:['cocoa butter','theobroma cacao'],n:'Βούτυρο κακάο',d:'Πλούσιο θρεπτικό, βαρύ για λιπαρά δέρματα.',g:['dry'],b:['acne','oily'],f:1},
+{k:['shea butter','butyrospermum parkii'],n:'Βούτυρο καριτέ',d:'Θρέφει και προστατεύει τον φραγμό του δέρματος.',g:['dry','norm'],b:['oily'],f:1},
+{k:['olive oil','olea europaea'],n:'Ελαιόλαδο',d:'Θρεπτικό, αλλά μπορεί να φράξει πόρους σε δέρματα με ακμή.',g:['dry'],b:['acne'],f:1},
+{k:['jojoba','simmondsia chinensis'],n:'Jojoba',d:'Τεχνικά κερί, μοιάζει με το σμήγμα μας. Ισορροπεί ακόμα και λιπαρά δέρματα.',g:['dry','norm','combo','oily']},
+{k:['argania spinosa','argan oil'],n:'Έλαιο αργκάν',d:'Θρεπτικό λάδι με βιταμίνη Ε.',g:['dry','norm'],f:1},
+{k:['rosa canina','rosa rubiginosa','rosehip'],n:'Αγριοτριανταφυλλιά',d:'Λάδι με φυσική βιταμίνη Α, για σημάδια και λάμψη.',g:['dry','norm'],c:['spots','aging'],f:1},
+{k:['oleic acid','lauric acid','stearic acid','palmitic acid','myristic acid'],n:'Λιπαρά οξέα',d:'Μαλακτικά συστατικά. Τρέφουν όμως τη μυκητιασική ακμή.',f:1},
+{k:['polysorbate'],n:'Πολυσορβικά',d:'Γαλακτωματοποιητές που ενώνουν νερό και λάδι. Τρέφουν τη Malassezia.',f:1},
+{k:['glyceryl stearate','peg-100 stearate','sorbitan'],n:'Εστέρες γαλακτωματοποιητών',d:'Δίνουν υφή στην κρέμα. Προβληματικοί μόνο για μυκητιασική ακμή.',f:1},
+{k:['galactomyces','saccharomyces','ferment','lactobacillus'],n:'Ζυμώματα',d:'Δίνουν λάμψη και ενισχύουν τον φραγμό, αλλά τρέφουν τους μύκητες.',g:['norm','dry','combo'],f:1},
+{k:['mineral oil','paraffinum liquidum','petrolatum'],n:'Ορυκτέλαιο / βαζελίνη',d:'«Σφραγίζει» την υγρασία. Πολύ ήπιο για ευαίσθητα, βαρύ για δέρματα με ακμή.',g:['dry','sens'],b:['acne']},
+{k:['dimethicone','cyclopentasiloxane'],n:'Σιλικόνες',d:'Δίνουν βελούδινη υφή και βοηθούν το μακιγιάζ. Γενικά ακίνδυνες.',g:['oily','combo','norm','sens']},
+{k:['sodium lauryl sulfate'],n:'SLS',d:'Δυνατό καθαριστικό που αφρίζει πολύ. Μπορεί να «σφίξει» και να ερεθίσει.',b:['dry','sens'],w:'Ξηραίνει.'},
+{k:['methylisothiazolinone','methylchloroisothiazolinone'],n:'Ισοθειαζολινόνες',d:'Συντηρητικό και συχνό αλλεργιογόνο. Στην ΕΕ επιτρέπεται πια μόνο σε προϊόντα που ξεβγάζονται.',b:['sens'],w:'Συχνό αλλεργιογόνο.'},
+{k:['phenoxyethanol'],n:'Φαινοξυαιθανόλη',d:'Το πιο συνηθισμένο συντηρητικό. Ασφαλές στα επιτρεπόμενα ποσοστά της ΕΕ (ως 1%).'},
+{k:['caffeine'],n:'Καφεΐνη',d:'Ξεπρηνίζει και ζωντανεύει. Συχνή σε κρέμες ματιών.',g:['norm','oily','combo'],c:['red']},
+{k:['aloe barbadensis','aloe vera'],n:'Αλόη',d:'Δροσίζει και ηρεμεί.',g:['sens','dry','norm','combo','oily'],c:['red','dehyd']},
+{k:['avena sativa','colloidal oatmeal'],n:'Βρώμη',d:'Κλασικό καταπραϋντικό για ξηρό και ευαίσθητο δέρμα.',g:['sens','dry'],c:['red']},
+{k:['kaolin','bentonite',' clay'],n:'Άργιλος',d:'Απορροφά λίπος. Σε μάσκες για λιπαρά δέρματα.',g:['oily','combo','acne'],b:['dry'],c:['pores']},
+{k:['hamamelis','witch hazel'],n:'Hamamelis',d:'Στυπτικό εκχύλισμα που «σφίγγει» τους πόρους. Συχνά έχει και αλκοόλη.',g:['oily'],b:['sens','dry']},
+{k:['tocopherol'],n:'Βιταμίνη Ε',d:'Αντιοξειδωτικό που προστατεύει και το ίδιο το προϊόν από το τάγγισμα.',g:['dry','norm','combo']},
+];
+const CLASH=[['ret','aha','Ρετινοειδή + AHA: μαζί ερεθίζουν. Βάλε τα σε διαφορετικά βράδια.'],['ret','bha','Ρετινοειδή + BHA: πολύ ξηραντικό. Εναλλάξ βράδια.'],['ret','bp','Ρετινοειδή + υπεροξείδιο: το BP «σβήνει» τη ρετινόλη. Πρωί BP, βράδυ ρετινόλη.'],['vitc','aha','Βιταμίνη C + AHA: πολύ όξινο μαζί. C το πρωί, οξέα το βράδυ.'],['vitc','bp','Βιταμίνη C + υπεροξείδιο: το BP οξειδώνει τη C. Πρωί και βράδυ χωριστά.'],['cu','vitc','Πεπτίδια χαλκού + βιταμίνη C: εξουδετερώνονται. Διαφορετική ώρα.'],['cu','aha','Πεπτίδια χαλκού + οξέα: τα οξέα αλλοιώνουν τα πεπτίδια.'],['aha','bha','AHA + BHA: διπλή απολέπιση. Όχι κάθε μέρα.']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>ymd(new Date());
+const pdate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=d=>d.toLocaleDateString('el-GR',{day:'numeric',month:'short',year:'numeric'});
+const ing=d=>`<button class="ing" data-i="${DB.indexOf(d)}">${d.n}</button>`;
+const cname=v=>(CO.find(c=>c[0]==v)||[,v])[1];
+const SN=v=>(SK.find(x=>x[0]==v)||[])[1];
+
+/* tabs */
+const P='fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+const IC={check:`<path d="M9 3h6v3l3 4v10a1 1 0 01-1 1H7a1 1 0 01-1-1V10l3-4z"/><path d="M9 14l2 2 4-4"/>`,routine:`<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>`,diary:`<path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2z"/><path d="M5 18a2 2 0 012-2h12M9 8h6M9 11h4"/>`,cabinet:`<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 12h16M8 7v2M8 16v2M12 7h4M12 16h4"/>`,more:`<path d="M3 20h18M5 20V9h4v11M10 20V5h4v15M15 20v-8h4v8"/>`,detective:`<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/>`,dict:`<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/>`,wish:`<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/>`,twins:`<path d="M5 9h5v11H5zM14 9h5v11h-5zM6 9V6h3v3M15 9V6h3v3"/>`,zodiac:`<path d="M12 3l2.2 5.6L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.4z"/>`,sos:`<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>`};
+const ic=k=>`<svg viewBox="0 0 24 24" ${P}>${IC[k]}</svg>`;
+const MAIN=[['check','Έλεγχος'],['routine','Ρουτίνα'],['diary','Ημερολόγιο'],['cabinet','Ντουλάπι'],['more','Ράφι']];
+const SHELF=[['detective','Ντετέκτιβ','Βρες τι σε πειράζει'],['dict','Λεξικό','Τι κάνει κάθε συστατικό'],['wish','Wishlist','Τι θέλω να πάρω'],['twins','Δίδυμα','Ακριβό ή φθηνό;'],['zodiac','Ζώδιο','Το δέρμα σου στα άστρα'],['sos','SOS','Για τις δύσκολες στιγμές']];
+$('tabs').innerHTML=MAIN.map(([k,t])=>`<a href="#${k}" data-t="${k}">${ic(k)}${t}</a>`).join('');
+$('shelf').innerHTML=SHELF.map(([k,t,s])=>`<a class="lab" href="#${k}">${ic(k)}<b>${t}</b><span>${s}</span></a>`).join('');
+const ALL=[...MAIN.map(m=>m[0]),...SHELF.map(s=>s[0])];
+function route(){const h=location.hash.slice(1);const k=ALL.includes(h)?h:'check';const tab=MAIN.some(m=>m[0]==k)?k:'more';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+k));
+  document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.t===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  ({routine:drawRt,detective:drawDet,cabinet:drawCab,diary:drawDiary,wish:drawWish})[k]?.();scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* sheet */
+function sheet(t,h){$('sht').textContent=t;$('shb').innerHTML=h;$('sheet').classList.add('on');$('shx').focus()}
+const close=()=>$('sheet').classList.remove('on');$('shx').onclick=close;$('sheet').onclick=e=>{if(e.target.id==='sheet')close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const d=DB[b.dataset.i];if(!d)return;
+  const tags=[...(d.g||[]).filter(SN).map(s=>`<span class="pill" style="border-color:var(--ok);color:var(--ok)">✓ ${SN(s)}</span>`),...(d.b||[]).filter(SN).map(s=>`<span class="pill" style="border-color:var(--warn);color:var(--warn)">! ${SN(s)}</span>`)].join(' ');
+  sheet(d.n,`<p>${d.d||''}</p>${tags?`<div class="chips">${tags}</div>`:''}${(d.c||[]).length?`<p class="mute">Βοηθά σε: ${d.c.map(cname).join(', ')}</p>`:''}${d.p?`<div class="alert">Εγκυμοσύνη: ${d.p==1?'καλύτερα να αποφεύγεται':'ρώτα πρώτα τον γιατρό'}</div>`:''}${d.f?'<div class="alert">Μπορεί να «ταΐσει» τη μυκητιασική ακμή.</div>':''}<p class="mute" style="font-style:italic">Στις ετικέτες: ${d.k.map(esc).join(', ')}</p>`)});
+
+/* check */
+$('skin').innerHTML=SK.map(([v,t])=>`<label class="chip"><input type="radio" name="skin" value="${v}">${t}</label>`).join('');
+$('conc').innerHTML=CO.map(([v,t])=>`<label class="chip"><input type="checkbox" name="conc" value="${v}">${t}</label>`).join('');
+$('ptype').innerHTML=PT.map(([v,t])=>`<option value="${v}" ${v==='serum'?'selected':''}>${t}</option>`).join('');
+const prefs=ls.get('pc_prefs',{});
+const setSkin=v=>{const r=document.querySelector(`input[name=skin][value="${v}"]`);if(r)r.checked=true};
+if(prefs.skin)setSkin(prefs.skin);(prefs.conc||[]).forEach(c=>{const r=document.querySelector(`input[name=conc][value="${c}"]`);if(r)r.checked=true});$('preg').checked=!!prefs.preg;
+const getConc=()=>[...document.querySelectorAll('input[name=conc]:checked')].map(i=>i.value);
+const toks=txt=>txt.toLowerCase().replace(/\n/g,',').split(/[,;•·]/).map(s=>s.replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim()).filter(Boolean);
+function parse(txt){const parts=toks(txt);const found=[];parts.forEach((p,i)=>DB.forEach(d=>{if(d.k.some(a=>(' '+p).includes(a))&&!found.some(f=>f.d===d))found.push({d,pos:i})}));return {found,count:parts.length}}
+function analyse(txt,skin,conc,preg){const {found,count}=parse(txt);let score=70;const good=[],warn=[],forC=[],pregL=[],fung=[];
+  found.forEach(({d,pos})=>{const top=pos<5;if(d.g&&d.g.includes(skin)){good.push(d);score+=top?6:3}
+    if(d.b&&d.b.includes(skin)){warn.push(d);score-=top?14:8}else if(d.w&&skin==='sens'){warn.push(d);score-=6}
+    const m=(d.c||[]).filter(c=>conc.includes(c));if(m.length){forC.push([d,m]);score+=5*m.length}
+    if(d.p){pregL.push(d);if(preg)score-=d.p==1?30:8}if(d.f)fung.push(d)});
+  if(conc.includes('fungal')&&fung.length)score-=Math.min(25,fung.length*7);
+  if(conc.includes('acne'))found.forEach(({d})=>{if(d.b&&d.b.includes('acne')&&!warn.includes(d)){warn.push(d);score-=8}});
+  return {score:Math.max(5,Math.min(98,Math.round(score))),good,warn,forC,pregL,fung,found,count}}
+const verdict=s=>s>=75?['Ταιριάζει πολύ ωραία','var(--ok)','#2f5f3f']:s>=55?['Ταιριάζει, με προσοχή σε λίγα σημεία','var(--warn)','#9a5a12']:['Μάλλον όχι για σένα','var(--bad)','#9e2b22'];
+const grp=(t,col,items)=>items.length?`<div class="grp"><h3><span class="dot" style="background:${col}"></span>${t}</h3><ul>${items.join('')}</ul></div>`:'';
+const seal=(s,col)=>{const pts=[];for(let i=0;i<32;i++){const a=i*Math.PI/16,r=i%2?56:72;pts.push((80+r*Math.cos(a)).toFixed(1)+','+(80+r*Math.sin(a)).toFixed(1))}const fill=s>=75?'#ffd23f':s>=55?'#ffb14d':'#ff6b7d';return `<svg class="seal stamp" viewBox="0 0 160 160" role="img" aria-label="Βαθμός ${s} στα 100"><polygon points="${pts.join(' ')}" transform="translate(5 5)" fill="var(--ink)"/><polygon points="${pts.join(' ')}" fill="${fill}" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><circle cx="80" cy="80" r="44" fill="#fff" stroke="#141114" stroke-width="3.5"/><text x="80" y="92" text-anchor="middle" font-family="Comfortaa,sans-serif" font-weight="700" font-size="38" fill="#141114">${s}</text><text x="80" y="110" text-anchor="middle" font-family="Commissioner,sans-serif" font-weight="700" font-size="11" fill="#e0263f">/ 100</text></svg>`};
+let last=null;
+function render(r,name,type){const [v,col]=verdict(r.score),preg=$('preg').checked,conc=getConc();last={r,name};
+  let h=`<div class="gauge">${seal(r.score,col)}<div><p class="verdict">${v}</p><p class="mute" style="margin:0">${name?'<i>'+esc(name)+'</i> · ':''}Αναγνώρισα ${r.found.length} από ${r.count} συστατικά. Πάτα ένα για εξήγηση.</p></div></div>`;
+  if(!r.found.length)h+='<div class="alert">Δεν αναγνώρισα γνωστά συστατικά. Έλεγξε ότι είναι στα λατινικά/αγγλικά, χωρισμένα με κόμμα.</div>';
+  h+=grp('Κάνουν για το δέρμα σου','var(--ok)',r.good.map(d=>`<li>${ing(d)}</li>`));
+  h+=grp('Για ό,τι σε απασχολεί','var(--acc)',r.forC.map(([d,m])=>`<li>${ing(d)} · ${m.map(cname).join(', ')}</li>`));
+  h+=grp('Πρόσεξε','var(--warn)',r.warn.map(d=>`<li>${ing(d)}${d.w?' · '+d.w:''}</li>`));
+  if(r.pregL.length)h+=grp(preg?'Εγκυμοσύνη / θηλασμός':'Αν είσαι έγκυος ή θηλάζεις','var(--bad)',r.pregL.map(d=>`<li>${ing(d)} · ${d.p==1?'καλύτερα να αποφεύγεται':'ρώτα πρώτα τον γιατρό'}</li>`));
+  if(conc.includes('fungal'))h+=r.fung.length?grp('Μυκητιασική ακμή','var(--bad)',r.fung.map(d=>`<li>${ing(d)} · τρέφει τη Malassezia</li>`)):'<div class="alert">Δεν βρήκα συστατικά που τρέφουν τη μυκητιασική ακμή.</div>';
+  h+='<div class="row"><button id="addr">Στη ρουτίνα</button><button class="ghost" id="addc">Στο ντουλάπι</button><button class="ghost" id="story">Κάρτα για story</button></div>';
+  $('out').innerHTML=h;
+  $('addr').onclick=()=>{const rt=ls.get('pc_rt',[]);rt.push({n:name||'Προϊόν '+(rt.length+1),x:[...new Set(r.found.map(f=>f.d.x).filter(Boolean))],s:type});ls.set('pc_rt',rt);$('addr').textContent='✓ Προστέθηκε'};
+  $('addc').onclick=()=>{location.hash='cabinet';$('cn').value=name||'';$('cd').value=today()};
+  $('story').onclick=story;}
+function run(){const skin=(document.querySelector('input[name=skin]:checked')||{}).value||'',conc=getConc(),preg=$('preg').checked;ls.set('pc_prefs',{skin,conc,preg});
+  const txt=$('inci').value.trim();
+  if(!skin){$('out').innerHTML='<div class="empty">Διάλεξε πρώτα τον τύπο δέρματός σου, ή κάνε το κουίζ.</div>';return}
+  if(!txt){$('out').innerHTML='<div class="empty">Επικόλλησε τη λίστα συστατικών.</div>';return}
+  const name=$('pname').value.trim(),r=analyse(txt,skin,conc,preg);render(r,name,$('ptype').value);
+  const h=ls.get('pc_hist',[]);h.unshift({n:name||'Χωρίς όνομα',s:r.score,t:txt,d:new Date().toLocaleDateString('el-GR'),r:0});ls.set('pc_hist',h.slice(0,40));}
+$('go').onclick=run;
+$('demo').onclick=()=>{$('pname').value='Ορός νιασιναμίδης (παράδειγμα)';$('ptype').value='serum';$('inci').value='Aqua, Niacinamide, Glycerin, Zinc PCA, Sodium Hyaluronate, Panthenol, Centella Asiatica Extract, Parfum, Phenoxyethanol';if(!document.querySelector('input[name=skin]:checked'))setSkin('combo');run()};
+
+/* story card */
+async function story(){if(!last)return;try{await document.fonts.ready}catch(e){}
+  const {r,name}=last,[v]=verdict(r.score),W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle='#fff6ec';g.fillRect(0,0,W,H);g.fillStyle='rgba(224,38,63,.14)';for(let y=0;y<H;y+=30)for(let x=(y/30)%2?15:0;x<W;x+=30){g.beginPath();g.arc(x,y,3,0,7);g.fill()}
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};g.fillStyle='#141114';rr(84,84,W-150,H-150,40);g.fill();g.fillStyle='#fff';rr(66,66,W-150,H-150,40);g.fill();g.lineWidth=8;g.strokeStyle='#141114';g.stroke();
+  g.textAlign='center';g.lineJoin='round';
+  const big=(t,y,size,fill)=>{g.font=`700 ${size}px Comfortaa,sans-serif`;g.fillStyle='#e0263f';g.fillText(t,W/2+8,y+8);g.lineWidth=12;g.strokeStyle='#141114';g.strokeText(t,W/2,y);g.fillStyle=fill;g.fillText(t,W/2,y)};
+  g.font='700 38px Comfortaa,sans-serif';g.fillStyle='#e0263f';g.fillText('MODE & PEAU',W/2,200);
+  big('Peau Check',330,120,'#fff');
+  g.font='600 50px Commissioner,sans-serif';g.fillStyle='#141114';g.fillText((name||'Το προϊόν μου').slice(0,32),W/2,450);
+  const cx=W/2,cy=800,fill=r.score>=75?'#ffd23f':r.score>=55?'#ffb14d':'#ff6b7d';const star=(ox,oy,col)=>{g.beginPath();for(let i=0;i<32;i++){const a=i*Math.PI/16,R=i%2?235:300;g.lineTo(cx+ox+R*Math.cos(a),cy+oy+R*Math.sin(a))}g.closePath();g.fillStyle=col;g.fill()};
+  star(18,18,'#141114');star(0,0,fill);g.lineWidth=12;g.strokeStyle='#141114';g.stroke();
+  g.beginPath();g.arc(cx,cy,175,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=10;g.stroke();
+  g.fillStyle='#141114';g.font='700 170px Comfortaa,sans-serif';g.fillText(r.score,cx,cy+55);g.fillStyle='#e0263f';g.font='700 40px Commissioner,sans-serif';g.fillText('/ 100',cx,cy+115);
+  g.fillStyle='#141114';g.font='700 62px Comfortaa,sans-serif';g.fillText(v,W/2,1230);
+  let y=1340;const line=(t,col)=>{g.fillStyle=col;g.font='600 46px Commissioner,sans-serif';g.fillText(t,W/2,y);y+=72};
+  r.good.slice(0,3).forEach(d=>line('✓ '+d.n,'#178a4a'));r.warn.slice(0,2).forEach(d=>line('! '+d.n,'#c96a00'));
+  g.fillStyle='#ffd23f';rr(W/2-380,H-260,760,100,50);g.fill();g.lineWidth=6;g.stroke();g.fillStyle='#141114';g.font='700 38px Comfortaa,sans-serif';g.fillText('Έλεγξε κι εσύ τα δικά σου!',W/2,H-197);
+  let url;try{url=c.toDataURL('image/jpeg',.9)}catch(e){}
+  const nm=name||'Το προϊόν μου';
+  sheet('Κάρτα για story',url?`<img id="storyimg" src="${url}" alt="Κάρτα αποτελέσματος για ${esc(nm)}"><p class="mute">Πάτα παρατεταμένα την εικόνα και «Αποθήκευση», ή κάνε screenshot, και ανέβασέ τη στο story σου.</p>`:'<div class="alert">Η κάρτα δεν μπόρεσε να δημιουργηθεί σε αυτή τη συσκευή.</div>')}
+
+/* quiz */
+const QZ=[['Λίγες ώρες μετά το πλύσιμο, χωρίς κρέμα, το δέρμα σου:',[['Τραβάει, θέλει κρέμα','dry'],['Γυαλίζει παντού','oily'],['Γυαλίζει στη ζώνη Τ','combo'],['Είναι άνετο','norm']]],['Στο τέλος της μέρας:',[['Ξεφλουδίζει σε σημεία','dry'],['Λαδώνει, το μακιγιάζ «φεύγει»','oily'],['Ζώνη Τ λαδωμένη, μάγουλα εντάξει','combo'],['Σχεδόν ίδιο με το πρωί','norm']]],['Οι πόροι σου:',[['Σχεδόν δεν φαίνονται','dry'],['Φαίνονται παντού','oily'],['Φαίνονται στη μύτη','combo'],['Λίγο, κανονικοί','norm']]],['Με νέα προϊόντα κοκκινίζεις, τσούζεις ή έχεις φαγούρα;',[['Ναι, συχνά','sens'],['Σπάνια ή ποτέ','-']]]];
+$('quizbtn').onclick=()=>{sheet('Ποιος είναι ο τύπος σου;',QZ.map(([q,o],i)=>`<div class="q"><p>${i+1}. ${q}</p><div class="chips">${o.map(([t,v])=>`<label class="chip"><input type="radio" name="q${i}" value="${v}">${t}</label>`).join('')}</div></div>`).join('')+'<div class="row"><button id="qgo">Αποτέλεσμα</button></div><div id="qres"></div>');
+  $('qgo').onclick=()=>{const a=QZ.map((_,i)=>(document.querySelector(`input[name=q${i}]:checked`)||{}).value);if(a.some(x=>!x)){$('qres').innerHTML='<div class="alert">Απάντησε σε όλες τις ερωτήσεις.</div>';return}
+    let res;if(a[3]==='sens')res='sens';else{const c={};a.slice(0,3).forEach(v=>c[v]=(c[v]||0)+1);res=Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0]}
+    $('qres').innerHTML=`<p class="verdict" style="margin-top:14px">Το δέρμα σου είναι: ${SN(res)}</p>${res==='sens'?'<p class="mute">Όταν το δέρμα αντιδρά εύκολα, αυτό μετράει περισσότερο από το αν είναι λιπαρό ή ξηρό.</p>':''}<button id="quse">Χρησιμοποίησέ το</button>`;
+    $('quse').onclick=()=>{setSkin(res);const p=ls.get('pc_prefs',{});p.skin=res;ls.set('pc_prefs',p);close()}}};
+
+/* routine */
+const AMPM=it=>{const x=it.x||[];if(it.s==='spf'||x.includes('spf'))return 'am';if(x.includes('ret')||x.includes('aha')||x.includes('bha')||it.s==='mask')return 'pm';if(x.includes('vitc'))return 'am';return 'both'};
+const isSpf=e=>e.s==='spf'||(e.x||[]).includes('spf');
+function drawRt(){const rt=ls.get('pc_rt',[]);const tn=s=>(PT.find(p=>p[0]==(s||'serum'))||[])[1];
+  $('routine').innerHTML=rt.length?rt.map((e,i)=>`<li><span>${esc(e.n)} <span class="mute">· ${tn(e.s)}</span></span><button class="ghost" data-r="${i}">Αφαίρεση</button></li>`).join(''):'<li class="mute">Άδεια ακόμα. Έλεγξε ένα προϊόν και πάτα «Στη ρουτίνα».</li>';
+  $('routine').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rt.splice(b.dataset.r,1);ls.set('pc_rt',rt);drawRt()});
+  const msgs=[];for(let i=0;i<rt.length;i++)for(let j=i+1;j<rt.length;j++)CLASH.forEach(([a,b,m])=>{const A=rt[i].x||[],B=rt[j].x||[];if((A.includes(a)&&B.includes(b))||(A.includes(b)&&B.includes(a)))msgs.push(`<b>${esc(rt[i].n)}</b> + <b>${esc(rt[j].n)}</b>: ${m}`)});
+  $('clash').innerHTML=rt.length>1?(msgs.length?msgs.map(m=>`<div class="alert">${m}</div>`).join(''):'<div class="alert" style="border-color:var(--ok)">Κανένας συνδυασμός δεν συγκρούεται.</div>'):'';
+  const so=[...rt].sort((a,b)=>ORD.indexOf(a.s||'serum')-ORD.indexOf(b.s||'serum')),li=e=>`<li><span>${esc(e.n)}<br><span class="mute">${tn(e.s)}</span></span></li>`;
+  $('am').innerHTML=so.filter(e=>AMPM(e)!=='pm').map(li).join('')+(rt.length&&!rt.some(isSpf)?'<li><span><b>Αντηλιακό</b><br><span class="mute">Λείπει! Το πιο σημαντικό βήμα του πρωινού.</span></span></li>':'')||'<li class="mute">—</li>';
+  $('pm').innerHTML=so.filter(e=>AMPM(e)!=='am').map(li).join('')||'<li class="mute">—</li>';drawPlan()}
+function drawPlan(){const s=ls.get('pc_ret','');$('rstart').value=s;if(!s){$('rplan').innerHTML='<p class="mute">Διάλεξε ημερομηνία έναρξης.</p>';return}
+  const st=pdate(s),td=pdate(today()),PL=[2,2,3,3,4,4,7,7],T=['Εβδομάδες 1–2: 2 βράδια',,'Εβδομάδες 3–4: 3 βράδια',,'Εβδομάδες 5–6: μέρα παρά μέρα',,'Από εβδ. 7: κάθε βράδυ, αν το αντέχει'],pat={2:[0,3],3:[0,2,4],4:[0,2,4,6],7:[0,1,2,3,4,5,6]};
+  let h='';PL.forEach((n,w)=>{if(T[w])h+=`<p style="margin:14px 0 0;font-weight:600">${T[w]}</p>`;h+='<div class="wk">'+[...Array(7)].map((_,d)=>{const dt=new Date(st);dt.setDate(st.getDate()+w*7+d);return `<div class="${pat[n].includes(d)?'on':''} ${ymd(dt)===ymd(td)?'td':''}">${dt.getDate()}</div>`}).join('')+'</div>'});
+  const dd=Math.round((td-st)/864e5),wk=Math.floor(dd/7);let t='';if(dd>=0&&wk<8)t=pat[PL[wk]].includes(dd%7)?'Απόψε βάζεις ρετινόλη.':'Απόψε ξεκούραση: μόνο ενυδάτωση.';else if(dd>=56)t='Είσαι πια στο κάθε βράδυ, αν το δέρμα σου το αντέχει.';
+  $('rplan').innerHTML=(t?`<div class="alert"><b>${t}</b></div>`:'')+h+'<p class="mute" style="margin-top:10px;font-style:italic">Αν τσούζει ή ξεφλουδίζει, μείνε περισσότερο στο προηγούμενο στάδιο. Αντηλιακό κάθε πρωί.</p>'}
+$('rstart').onchange=e=>{ls.set('pc_ret',e.target.value);drawPlan()};
+
+/* diary */
+const RT=[[1,'Κακό'],[2,'Μέτριο'],[3,'Εντάξει'],[4,'Καλό'],[5,'Υπέροχο']];
+const DT=['Σπυράκι','Ξηρότητα','Κοκκινίλα','Λιπαρότητα','Φαγούρα','Λάμψη','Μαύρα στίγματα'];
+$('drate').innerHTML=RT.map(([v,t])=>`<label class="chip"><input type="radio" name="dr" value="${v}">${t}</label>`).join('');
+$('dtags').innerHTML=DT.map(t=>`<label class="chip"><input type="checkbox" name="dt" value="${esc(t)}">${t}</label>`).join('');
+$('dd').value=today();
+let photo='';
+$('dph').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const s=Math.min(1,240/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
+function loadDay(d){const D=ls.get('pc_diary',{}),e=D[d]||{};document.querySelectorAll('input[name=dr]').forEach(i=>i.checked=+i.value===e.r);document.querySelectorAll('input[name=dt]').forEach(i=>i.checked=(e.t||[]).includes(i.value));document.querySelectorAll('input[name=dp]').forEach(i=>i.checked=(e.p||[]).includes(i.value));$('dnote').value=e.n||'';photo=e.ph||'';$('dph').value=''}
+$('dd').onchange=()=>loadDay($('dd').value);
+$('dsave').onclick=()=>{const r=+(document.querySelector('input[name=dr]:checked')||{}).value;if(!r){$('dins').innerHTML='<div class="alert">Διάλεξε πρώτα πώς είναι το δέρμα σου σήμερα.</div>';return}
+  const D=ls.get('pc_diary',{});D[$('dd').value||today()]={r,t:[...document.querySelectorAll('input[name=dt]:checked')].map(i=>i.value),p:[...document.querySelectorAll('input[name=dp]:checked')].map(i=>i.value),n:$('dnote').value.trim(),ph:photo};
+  if(!ls.set('pc_diary',D)){delete D[$('dd').value].ph;ls.set('pc_diary',D)}$('dsave').textContent='✓ Αποθηκεύτηκε';setTimeout(()=>$('dsave').textContent='Αποθήκευση',1500);drawDiary()};
+function drawDiary(){const rt=ls.get('pc_rt',[]),names=[...new Set(rt.map(e=>e.n))];
+  $('dprod').innerHTML=names.length?names.map(n=>`<label class="chip"><input type="checkbox" name="dp" value="${esc(n)}">${esc(n)}</label>`).join(''):'<span class="mute">Πρόσθεσε προϊόντα στη ρουτίνα για να τα σημειώνεις εδώ.</span>';
+  loadDay($('dd').value||today());
+  const D=ls.get('pc_diary',{}),td=new Date();let h='';for(let i=27;i>=0;i--){const d=new Date(td);d.setDate(td.getDate()-i);const k=ymd(d),e=D[k];h+=`<button class="${e?'r'+e.r:''} ${i===0?'td':''}" data-day="${k}" aria-label="${fmt(d)}${e?', '+RT[e.r-1][1]:''}">${d.getDate()}</button>`}
+  $('dcal').innerHTML=h;
+  $('dcal').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{const k=b.dataset.day,e=D[k];if(!e){$('dd').value=k;loadDay(k);$('dd').scrollIntoView({behavior:'smooth',block:'center'});return}
+    sheet(fmt(pdate(k)),`<p class="verdict">${RT[e.r-1][1]}</p>${e.ph?`<img src="${e.ph}" alt="Φωτογραφία της ημέρας" style="max-width:100%;border:1.5px solid var(--ink)">`:''}${e.t.length?`<p>Πρόσεξες: ${e.t.map(esc).join(', ')}</p>`:''}${e.p.length?`<p>Έβαλες: ${e.p.map(esc).join(', ')}</p>`:''}${e.n?`<p style="font-style:italic">«${esc(e.n)}»</p>`:''}<button class="ghost" id="dedit">Επεξεργασία</button>`);
+    $('dedit').onclick=()=>{close();$('dd').value=k;loadDay(k)}});
+  const ent=Object.values(D);let ins='';
+  if(ent.length>=4){const avg=a=>a.reduce((s,e)=>s+e.r,0)/a.length;const res=names.map(n=>{const w=ent.filter(e=>(e.p||[]).includes(n)),wo=ent.filter(e=>!(e.p||[]).includes(n));return w.length>=2&&wo.length>=2?[n,avg(w)-avg(wo),w.length]:null}).filter(Boolean).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+    ins=res.length?'<h3 style="margin-top:16px">Τι δείχνει το ημερολόγιο</h3><ul class="list">'+res.slice(0,4).map(([n,d,c])=>`<li><span><b>${esc(n)}</b><br><span class="mute">${d>=.3?'Το δέρμα σου είναι καλύτερα τις μέρες που το βάζεις':d<=-.3?'Το δέρμα σου είναι χειρότερα τις μέρες που το βάζεις':'Δεν φαίνεται να κάνει διαφορά'} · ${c} μέρες</span></span><span class="pill" style="color:${d>=.3?'var(--ok)':d<=-.3?'var(--bad)':'var(--mute)'}">${d>0?'+':''}${d.toFixed(1)}</span></li>`).join('')+'</ul>':'<p class="mute">Σημείωνε τι βάζεις κάθε μέρα και σε λίγες μέρες θα σου δείξω ποιο προϊόν βοηθά.</p>';
+    const tc={};ent.forEach(e=>(e.t||[]).forEach(t=>tc[t]=(tc[t]||0)+1));const top=Object.entries(tc).sort((a,b)=>b[1]-a[1])[0];if(top)ins+=`<p class="mute">Πιο συχνό: <b>${esc(top[0])}</b> (${top[1]} μέρες).</p>`}
+  else ins=`<p class="mute">${ent.length?`Έχεις ${ent.length} ${ent.length==1?'καταχώρηση':'καταχωρήσεις'}. `:''}Με 4+ μέρες σού δείχνω ποιο προϊόν κάνει τη διαφορά.</p>`;
+  $('dins').innerHTML=ins}
+
+/* detective */
+function drawDet(){const h=ls.get('pc_hist',[]);
+  $('detlist').innerHTML=h.length?h.map((e,i)=>`<li><span>${esc(e.n)} <span class="mute">· ${esc(e.d)}</span></span><span class="chips" style="margin:0;flex:none"><label class="chip" style="min-height:38px"><input type="radio" name="d${i}" value="1" ${e.r==1?'checked':''}>Με πείραξε</label><label class="chip" style="min-height:38px"><input type="radio" name="d${i}" value="-1" ${e.r==-1?'checked':''}>Εντάξει</label></span></li>`).join(''):'<li class="mute">Το ιστορικό είναι άδειο. Έλεγξε πρώτα μερικά προϊόντα.</li>';
+  $('detlist').querySelectorAll('input').forEach(inp=>inp.onchange=()=>{h[+inp.name.slice(1)].r=+inp.value;ls.set('pc_hist',h);detect(h)});detect(h)}
+function detect(h){const bad=h.filter(e=>e.r==1),ok=h.filter(e=>e.r==-1);
+  if(bad.length<2){$('detout').innerHTML='<h3>Τα στοιχεία</h3><div class="empty">Σημείωσε «Με πείραξε» σε τουλάχιστον 2 προϊόντα, και «Εντάξει» σε όσα ήταν καλά.</div>';return}
+  const sets=bad.map(e=>new Set(toks(e.t))),okset=new Set(ok.flatMap(e=>toks(e.t))),cnt={};sets.forEach(s=>s.forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  const sus=Object.entries(cnt).filter(([t,c])=>c>=Math.max(2,Math.ceil(bad.length*.6))&&!okset.has(t)&&!['aqua','water','eau','glycerin'].includes(t)).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const nm=t=>{const d=DB.find(d=>d.k.some(a=>(' '+t).includes(a)));return d?`${ing(d)} <span class="mute">(${esc(t)})</span>`:`<b>${esc(t)}</b>`};
+  $('detout').innerHTML=`<h3>Ύποπτα συστατικά</h3><p class="mute">Υπάρχουν στα προϊόντα που σε πείραξαν (${bad.length}) και λείπουν από όσα ήταν εντάξει (${ok.length}).</p>`+(sus.length?`<ul class="list">${sus.map(([t,c])=>`<li><span>${nm(t)}</span><span class="pill">σε ${c}/${bad.length}</span></li>`).join('')}</ul><div class="alert">Δοκίμασε 2–3 εβδομάδες προϊόντα χωρίς το πρώτο ύποπτο. Για έντονες ή επίμονες αντιδράσεις, δερματολόγος για patch test.</div>`:'<div class="empty">Δεν βρήκα κοινό ύποπτο. Ίσως φταίει κάτι άλλο (ποσοστό, τρίψιμο, ορμόνες).</div>')}
+
+/* dictionary */
+const DF=[['all','Όλα'],['act','Ενεργά'],['hyd','Ενυδάτωση'],['warn','Προσοχή'],['preg','Εγκυμοσύνη'],['fung','Μύκητες']];let df='all';
+$('dfilt').innerHTML=DF.map(([v,t])=>`<label class="chip"><input type="radio" name="df" value="${v}" ${v=='all'?'checked':''}>${t}</label>`).join('');
+$('dfilt').onchange=e=>{df=e.target.value;drawDict()};$('dq').oninput=drawDict;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function drawDict(){const q=norm($('dq').value.trim()),L=DB.filter(d=>(!q||norm(d.n+' '+d.k.join(' ')+' '+(d.d||'')).includes(q))&&(df=='all'||(df=='act'&&d.x)||(df=='hyd'&&(d.c||[]).includes('dehyd'))||(df=='warn'&&(d.w||(d.b||[]).length))||(df=='preg'&&d.p)||(df=='fung'&&d.f)));
+  $('dres').innerHTML=L.length?L.map(d=>`<li><span>${ing(d)}<br><span class="mute">${esc((d.d||'').split('.')[0])}.</span></span></li>`).join(''):'<li class="mute">Δεν βρέθηκε. Δοκίμασε την αγγλική ονομασία.</li>'}
+
+/* cabinet */
+$('cd').value=today();
+function drawCab(){const c=ls.get('pc_cab',[]),td=pdate(today());
+  const L=c.map((e,i)=>{const o=pdate(e.o),ex=new Date(o);ex.setMonth(ex.getMonth()+ +e.m);const left=Math.round((ex-td)/864e5),tot=Math.max(1,Math.round((ex-o)/864e5));return {...e,i,ex,left,pct:Math.max(0,Math.min(100,100*left/tot))}}).sort((a,b)=>a.left-b.left);
+  $('cab').innerHTML=L.length?L.map(e=>{const col=e.left<0?'var(--bad)':e.left<30?'var(--warn)':'var(--ok)',t=e.left<0?`έληξε πριν ${-e.left} μέρες`:e.left===0?'λήγει σήμερα':`${e.left} μέρες ακόμα`;
+    return `<li><div class="t"><span><b>${esc(e.n)}</b><br><span class="mute">λήγει ${fmt(e.ex)} · ${t}</span></span><button class="ghost" data-c="${e.i}">${e.left<0?'Πετάχτηκε':'Αφαίρεση'}</button></div><div class="bar"><i style="width:${e.left<0?100:e.pct}%;background:${col}"></i></div></li>`}).join(''):'<li class="mute">Πρόσθεσε τα προϊόντα που έχεις ανοιχτά.</li>';
+  $('cab').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{c.splice(b.dataset.c,1);ls.set('pc_cab',c);drawCab()})}
+$('cadd').onclick=()=>{const n=$('cn').value.trim();if(!n){$('cn').focus();return}const c=ls.get('pc_cab',[]);c.push({n,o:$('cd').value||today(),m:$('cm').value});ls.set('pc_cab',c);$('cn').value='';drawCab()};
+
+/* wishlist */
+const eur=n=>n.toLocaleString('el-GR',{style:'currency',currency:'EUR'});
+function drawWish(){const w=ls.get('pc_wish',[]);
+  $('wlist').innerHTML=w.length?w.map((e,i)=>`<li><span style="${e.b?'text-decoration:line-through;opacity:.6':''}">${/^https?:\/\//.test(e.l||'')?`<a href="${esc(e.l)}" target="_blank" rel="noopener" style="color:var(--ink)">${esc(e.n)}</a>`:esc(e.n)}${e.p?` <span class="mute">· ${eur(+e.p)}</span>`:''}</span><span style="display:flex;gap:6px;flex:none"><button class="ghost" data-wb="${i}">${e.b?'Αναίρεση':'Το πήρα'}</button><button class="ghost" data-wd="${i}" aria-label="Διαγραφή">×</button></span></li>`).join(''):'<li class="mute">Η λίστα σου είναι άδεια.</li>';
+  $('wlist').querySelectorAll('[data-wb]').forEach(b=>b.onclick=()=>{w[b.dataset.wb].b=!w[b.dataset.wb].b;ls.set('pc_wish',w);drawWish()});
+  $('wlist').querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{w.splice(b.dataset.wd,1);ls.set('pc_wish',w);drawWish()});
+  const tot=w.filter(e=>!e.b).reduce((s,e)=>s+(+e.p||0),0);$('wtot').textContent=w.length?`Σύνολο: ${eur(tot)}`:''}
+$('wadd').onclick=()=>{const n=$('wn').value.trim();if(!n){$('wn').focus();return}const w=ls.get('pc_wish',[]);w.push({n,p:$('wp').value,l:$('wl').value.trim(),b:false});ls.set('pc_wish',w);$('wn').value=$('wp').value=$('wl').value='';drawWish()};
+
+/* twins */
+$('cmpgo').onclick=()=>{const A=parse($('ca').value).found.map(f=>f.d),B=parse($('cb').value).found.map(f=>f.d);
+  if(!A.length||!B.length){$('cmpout').innerHTML='<div class="alert">Επικόλλησε τα συστατικά και των δύο προϊόντων.</div>';return}
+  const both=A.filter(d=>B.includes(d)),oa=A.filter(d=>!B.includes(d)),ob=B.filter(d=>!A.includes(d)),pct=Math.round(100*both.length/new Set([...A,...B]).size),actA=A.filter(d=>d.x&&d.x!=='spf'),sameAct=actA.length&&actA.every(d=>B.includes(d));
+  $('cmpout').innerHTML=`<p class="verdict" style="margin-top:14px">${pct}% κοινά · ${pct>=60?'σχεδόν δίδυμα!':pct>=35?'μοιάζουν αρκετά':'διαφορετικά προϊόντα'}</p>${sameAct?'<div class="alert" style="border-color:var(--ok)">Το Β έχει όλα τα ενεργά του Α.</div>':''}<div class="two">${grp('Κοινά','var(--ok)',both.map(d=>`<li>${ing(d)}</li>`))}<div>${grp('Μόνο στο Α','var(--acc)',oa.map(d=>`<li>${ing(d)}</li>`))}${grp('Μόνο στο Β','var(--warn)',ob.map(d=>`<li>${ing(d)}</li>`))}</div></div><p class="mute">Η σύγκριση κοιτάει ποια συστατικά υπάρχουν, όχι σε τι ποσοστό.</p>`};
+
+/* zodiac */
+const ZD=[['♈','Κριός','Φωτιά','Γρήγορη, ζεστή επιδερμίδα που κοκκινίζει εύκολα.','Δροσερό τζελ με αλόη ή centella μετά τη γυμναστική.','Καθαριστικό που δεν «τρίβει»· η υπομονή είναι η καλύτερη θεραπεία σου.'],['♉','Ταύρος','Γη','Αγαπά την πολυτέλεια και τις πλούσιες υφές.','Βραδινό τελετουργικό με κρέμα με κεραμίδια και μασάζ στον λαιμό.','Λίγα αλλά καλά προϊόντα, που θα τα χρησιμοποιείς πραγματικά.'],['♊','Δίδυμοι','Αέρας','Αλλάζει διάθεση συχνά, όπως κι εσύ.','Δύο ρουτίνες: μία για τις «καλές» και μία για τις «δύσκολες» μέρες.','Μη δοκιμάζεις πέντε νέα προϊόντα μαζί· ένα τη φορά.'],['♋','Καρκίνος','Νερό','Ευαίσθητη και συναισθηματική· το άγχος φαίνεται στο πρόσωπο.','Μάσκα ενυδάτωσης και ζεστό τσάι, σαν αγκαλιά.','Η πανθενόλη και η βρώμη είναι οι καλύτερες φίλες σου.'],['♌','Λέων','Φωτιά','Γεννημένη για λάμψη.','Βιταμίνη C το πρωί και ένα highlighter στα ζυγωματικά.','Αντηλιακό κάθε μέρα: ο ήλιος είναι ο κυβερνήτης σου, αλλά και ο εχθρός του δέρματος.'],['♍','Παρθένος','Γη','Τελειομανής· θέλει να ξέρει τι κάνει κάθε συστατικό.','Κράτα ημερολόγιο δέρματος: είναι φτιαγμένο για σένα!','Μην «πειράζεις» τα σπυράκια· η τελειότητα έρχεται με ηρεμία.'],['♎','Ζυγός','Αέρας','Ψάχνει την ισορροπία· συχνά μικτή επιδερμίδα.','Multi-masking: άργιλος στη ζώνη Τ, ενυδάτωση στα μάγουλα.','Το όμορφο μπουκάλι δεν σημαίνει καλό προϊόν· διάβαζε την ετικέτα.'],['♏','Σκορπιός','Νερό','Βαθιά, έντονη· οι ορμόνες παίζουν ρόλο.','Ήπιο BHA μία-δυο φορές την εβδομάδα για καθαρούς πόρους.','Μην κρύβεσαι πίσω από βαρύ μακιγιάζ· άφησε το δέρμα να αναπνεύσει.'],['♐','Τοξότης','Φωτιά','Ταξιδιάρα· το δέρμα σου ζει σε αεροπλάνα και ήλιο.','Travel kit: αντηλιακό stick, ενυδατικό mist, lip balm.','Μην ξεχνάς το ντεμακιγιάζ ακόμα κι όταν γυρνάς αργά.'],['♑','Αιγόκερως','Γη','Πειθαρχημένη· η ρουτίνα είναι η δύναμή σου.','Ρετινόλη με σταδιακό πλάνο: το μακροπρόθεσμο είναι το στυλ σου.','Η συνέπεια κερδίζει το ακριβό προϊόν.'],['♒','Υδροχόος','Αέρας','Πειραματική και πρωτοπόρα.','Δοκίμασε νέες τεχνολογίες, αλλά με patch test πρώτα.','Ενυδάτωση από μέσα: νερό και ύπνος.'],['♓','Ιχθύες','Νερό','Ονειροπόλα, με λεπτό, διάφανο δέρμα.','Λάδι προσώπου με σκουαλάνιο και απαλό μασάζ πριν τον ύπνο.','Απόφυγε τα έντονα αρώματα· το δέρμα σου είναι ευαίσθητο όπως η ψυχή σου.']];
+$('zg').innerHTML=ZD.map((z,i)=>`<label class="chip"><input type="radio" name="zs" value="${i}"><b>${z[0]}</b>${z[1]}</label>`).join('');
+$('zg').onchange=e=>{const z=ZD[+e.target.value];ls.set('pc_sign',+e.target.value);$('zout').innerHTML=`<svg class="orn" viewBox="0 0 144 16"><path d="M2 8l10-6 10 12 10-12 10 12 10-12 10 12 10-12 10 12 10-12 10 12 10-12 10 12 10-6" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/></svg><h3>${z[1]} · στοιχείο ${z[2]}</h3><p>${z[3]}</p><p><b>Τελετουργικό:</b> ${z[4]}</p><p><b>Συμβουλή:</b> ${z[5]}</p><div class="alert">Ιανουάριος 2027: ο Άρης γίνεται ανάδρομος στην Παρθένο στις 10/1. Καλή εποχή να επιδιορθώσεις τη ρουτίνα σου, όχι να ξεκινήσεις κάτι πολύ έντονο. Το πλήρες ωροσκόπιο στυλ είναι στο Mode &amp; Peau.</div>`};
+{const s=ls.get('pc_sign',null);if(s!==null){const r=document.querySelector(`input[name=zs][value="${s}"]`);if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}}
+
+/* sos */
+const SOS=[['Σπυράκι πριν από μια εκδήλωση',['Μην το πειράξεις: το σπάσιμο το κάνει πιο κόκκινο και αφήνει σημάδι.','Κρύα κομπρέσα (πάγος μέσα σε πανί) 1–2 λεπτά για να ξεπρηστεί.','Βάλε ένα pimple patch (υδροκολλοειδές) από το φαρμακείο.','Λίγο σαλικυλικό ή υπεροξείδιο μόνο πάνω στο σπυράκι.','Κονσίλερ με απαλά χτυπήματα, όχι τρίψιμο.']],['Τσούζει ή ξεφλουδίζει από ρετινόλη ή οξέα',['Σταμάτα όλα τα ενεργά για 3–7 μέρες.','Ήπιο καθαριστικό, ενυδατική με κεραμίδια ή πανθενόλη, αντηλιακό.','Όταν ηρεμήσει, ξαναρχίζεις πιο αργά (δες το πλάνο ρετινόλης).']],['Ηλιακό έγκαυμα',['Δροσερό ντους και τζελ αλόης.','Πολύ νερό· μείνε μακριά από τον ήλιο.','Μην σπας φουσκάλες. Αν έχεις πυρετό ή μεγάλες φουσκάλες, γιατρός.']],['Σκασμένα χείλη και δέρμα τον χειμώνα',['Μην γλείφεις τα χείλη· βάλε βάλσαμο με βαζελίνη ή κερί.','Υγραντήρας στο δωμάτιο, χλιαρό και όχι καυτό νερό.','Πιο πλούσια κρέμα το βράδυ.']],['Μαύρα στίγματα στη μύτη',['Τα περισσότερα είναι φυσιολογικοί πόροι γεμάτοι σμήγμα.','BHA 2–3 φορές την εβδομάδα και μάσκα αργίλου μία φορά.','Όχι πίεση με τα δάχτυλα και όχι ταινίες κάθε μέρα.']],['Αλλεργική αντίδραση',['Ξέπλυνε αμέσως με χλιαρό νερό και σταμάτα το προϊόν.','Κράτα το κουτί: θα χρειαστείς τη λίστα συστατικών (και τον Ντετέκτιβ!).','Αν πρηστούν τα χείλη, τα μάτια ή δυσκολεύεσαι να αναπνεύσεις, κάλεσε αμέσως το 112 ή το 166.']]];
+$('sos').innerHTML=SOS.map(([t,s])=>`<details><summary>${t}</summary><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join('');
+
+drawDict();route();
+}
+</script>
+</body>
+</html>
